@@ -1,58 +1,48 @@
-# Contributing to llm-grill-platform
+# Contributing to {{PROJECT_NAME}}
 
-Architecture, stack, env vars, conventions, test layout: see [CLAUDE.md](CLAUDE.md).
+Thanks for your interest in contributing! This document explains how to set up
+the project and the workflow we follow.
 
 ## Setup
 
 ```bash
-git clone https://github.com/notnotearlybirds/llm-grill-platform.git
-cd llm-grill-platform
-cp .env.example .env             # fill in secrets
-make up                          # postgres + orchestrator (Docker)
-cd orchestrator && make setup-dev
+git clone https://github.com/{{OWNER}}/{{REPO}}.git
+cd {{REPO}}
+# install dependencies and any required tooling
 ```
+
+> Document your project's specific build, run, and test commands here.
 
 ## Workflow
 
 1. Branch from `main` using a descriptive name:
-   - `feat/add-tgi-backend` — new feature
-   - `fix/sse-timeout` — bug fix
-   - `docs/scenario-examples` — documentation
-   - `refactor/client-factory` — refactoring
-2. Write code + tests
-3. `make lint && make test` in `orchestrator/`.
-4. Open a PR against `main` — never push directly to `main`
+   - `feat/short-description` — new feature
+   - `fix/short-description` — bug fix
+   - `docs/short-description` — documentation
+   - `refactor/short-description` — refactoring
+2. Make your changes and add tests.
+3. Run the linter and test suite locally before pushing.
+4. Open a pull request against `main` — never push directly to `main`.
 
 ## Code conventions
 
-- **Hexagonal architecture** — strict naming: `Service` / `Adapter` / `Repository` / `Port`.
-- `from __future__ import annotations` in all modules.
-- Async everywhere in HTTP I/O (FastAPI + SQLAlchemy async).
-- Input validation via Pydantic — no defensive validation inside the core.
-- Short classes, single responsibility.
-- Logging via `loguru` — no direct `print`.
-
-## Tests
-
-- pytest + pytest-asyncio + pytest-mock + httpx.
-- Use **Given / When / Then** structure in docstrings.
-- Use `pytest-mock` (`mocker` fixture), not `unittest.mock`.
-- Integration tests use `aiosqlite` for an in-memory DB.
-
-## Database migrations
-
-```bash
-cd orchestrator
-uv run alembic revision --autogenerate -m "describe change"
-uv run alembic upgrade head
-```
-
-Migrations run automatically via the `migration` service when starting the stack.
-
-## Adding a benchmarked model
-
-Edit `orchestrator/models.yaml` and open a PR. On merge, the `bench` workflow runs it automatically.
+- Keep changes focused and small; one logical change per pull request.
+- Follow the existing style of the surrounding code.
+- Add or update tests for any behavior change.
+- Update documentation when you change user-facing behavior.
 
 ## Commits
 
-Use [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`, `ci:`.
+Use [Conventional Commits](https://www.conventionalcommits.org/):
+`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`, `ci:`.
+
+## Pull requests
+
+- Describe what the change does and why.
+- Link any related issues (e.g. `Closes #123`).
+- Make sure CI passes before requesting review.
+
+## Reporting bugs and requesting features
+
+Open an issue using one of the templates. Please search existing issues first to
+avoid duplicates.
